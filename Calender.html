@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>藥理學科 · 行政行事曆</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1B2A4A;
+    --ink-soft: #324066;
+    --paper: #F7F0DC;
+    --paper-dim: #EFE6CB;
+    --kraft: #C9BBA0;
+    --kraft-dark: #a9987c;
+    --seal: #B23A2E;
+    --seal-dark: #8f2c22;
+    --muted: #6B6250;
+    --line: rgba(27,42,74,0.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    background-image:
+      radial-gradient(circle at 15% 8%, rgba(255,255,255,0.05), transparent 40%),
+      radial-gradient(circle at 85% 92%, rgba(255,255,255,0.04), transparent 40%);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    min-height: 100vh;
+    padding: 18px 12px 60px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  /* Header / letterhead */
+  header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    padding: 6px 4px 18px;
+    border-bottom: 1px solid rgba(247,240,220,0.18);
+    margin-bottom: 4px;
+  }
+  .title-block h1 {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--paper);
+    font-size: 22px;
+    font-weight: 900;
+    margin: 0 0 2px;
+    letter-spacing: 1px;
+  }
+  .title-block p {
+    color: rgba(247,240,220,0.55);
+    font-size: 12px;
+    margin: 0;
+    letter-spacing: 2px;
+  }
+  .stamp {
+    flex-shrink: 0;
+    width: 62px; height: 62px;
+    border: 2.5px solid var(--seal);
+    border-radius: 8px;
+    color: var(--seal);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transform: rotate(-6deg);
+    font-family: 'Noto Serif TC', serif;
+    line-height: 1.05;
+    background: rgba(178,58,46,0.06);
+  }
+  .stamp .d { font-size: 20px; font-weight: 900; }
+  .stamp .m { font-size: 11px; font-weight: 700; }
+  .stamp .y { font-size: 9px; opacity: 0.8; }
+
+  /* Folder tabs */
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 14px 2px 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    background: var(--kraft);
+    color: var(--ink-soft);
+    border: none;
+    padding: 9px 14px 8px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 7px 7px 0 0;
+    cursor: pointer;
+    opacity: 0.72;
+    transform: translateY(4px);
+    transition: all .18s ease;
+    position: relative;
+    white-space: nowrap;
+  }
+  .tab:hover { opacity: 0.9; transform: translateY(1px); }
+  .tab.active {
+    background: var(--paper);
+    color: var(--ink);
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+  }
+  .tab .dot {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--seal); margin-left: 5px; vertical-align: middle;
+    opacity: 0;
+  }
+  .tab.has-urgent .dot { opacity: 1; }
+  .tab.current::after {
+    content: "今";
+    position: absolute; top: -9px; right: -6px;
+    background: var(--seal); color: var(--paper);
+    font-size: 10px; width: 17px; height: 17px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Sans TC', sans-serif; font-weight: 700;
+  }
+
+  /* Page (paper card) */
+  .page {
+    background: var(--paper);
+    border-radius: 0 10px 10px 10px;
+    padding: 22px 20px 20px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    position: relative;
+  }
+  .page::before {
+    content: "";
+    position: absolute; left: 14px; top: 0; bottom: 0; width: 1px;
+    background: rgba(178,58,46,0.15);
+  }
+  .month-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 14px; padding-left: 10px;
+  }
+  .month-head h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 24px; margin: 0; font-weight: 900;
+  }
+  .month-head span { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--seal); text-transform: uppercase;
+    margin: 18px 0 8px 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .section-label::before { content: "◆"; font-size: 8px; }
+
+  .empty-note {
+    font-size: 13px; color: var(--muted); padding-left: 10px; margin: 6px 0 0;
+    font-style: italic;
+  }
+
+  ul.tasklist { list-style: none; margin: 0 0 4px; padding: 0 0 0 10px; }
+  ul.tasklist li {
+    border-left: 3px solid var(--kraft-dark);
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 0 6px 6px 0;
+  }
+  ul.tasklist li.urgent { border-left-color: var(--seal); background: rgba(178,58,46,0.06); }
+  ul.tasklist li.custom { border-left-color: var(--ink-soft); }
+  .t-title { font-weight: 700; font-size: 14.5px; }
+  .t-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .t-desc { font-size: 12.5px; color: var(--ink-soft); margin-top: 4px; line-height: 1.5; }
+  .t-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .del-btn {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    font-size: 16px; line-height: 1; padding: 2px 4px; flex-shrink: 0;
+  }
+  .del-btn:hover { color: var(--seal); }
+
+  /* Add event */
+  .add-box { margin-top: 22px; padding-left: 10px; }
+  .add-toggle {
+    width: 100%;
+    background: var(--ink);
+    color: var(--paper);
+    border: none; border-radius: 8px;
+    padding: 12px;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px; font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+  }
+  .add-toggle:hover { background: var(--ink-soft); }
+  form.add-form {
+    display: none;
+    margin-top: 12px;
+    background: var(--paper-dim);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  form.add-form.open { display: block; }
+  form.add-form label {
+    display: block; font-size: 11px; font-weight: 700; color: var(--muted);
+    letter-spacing: 1px; margin: 10px 0 4px;
+  }
+  form.add-form label:first-child { margin-top: 0; }
+  form.add-form input, form.add-form textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 6px;
+    padding: 9px 10px; font-family: 'Noto Sans TC', sans-serif; font-size: 13.5px;
+    background: var(--paper); color: var(--ink);
+  }
+  form.add-form textarea { resize: vertical; min-height: 50px; }
+  .row2 { display: flex; gap: 10px; }
+  .row2 > div { flex: 1; }
+  .save-btn {
+    margin-top: 14px;
+    background: var(--seal); color: var(--paper);
+    border: none; border-radius: 6px; padding: 10px 16px;
+    font-weight: 700; font-size: 13.5px; cursor: pointer; width: 100%;
+  }
+  .save-btn:hover { background: var(--seal-dark); }
+
+  footer {
+    text-align: center; color: rgba(247,240,220,0.4);
+    font-size: 11px; margin-top: 18px; letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-block">
+      <h1>藥理學科 · 行政行事曆</h1>
+      <p>ADMINISTRATIVE HANDOVER SCHEDULE</p>
+    </div>
+    <div class="stamp" id="todayStamp">
+      <span class="d">--</span>
+      <span class="m">--月</span>
+      <span class="y">----</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main class="page">
+    <div class="month-head">
+      <h2 id="monthTitle">--月</h2>
+      <span id="monthSub"></span>
+    </div>
+
+    <div class="section-label">本月應開始準備（下月截止）</div>
+    <ul class="tasklist" id="prepList"></ul>
+
+    <div class="section-label">本月辦理事項</div>
+    <ul class="tasklist" id="dueList"></ul>
+
+    <div class="section-label">固定週期事項</div>
+    <ul class="tasklist" id="recurList"></ul>
+
+    <div class="section-label">我新增的行程</div>
+    <ul class="tasklist" id="customList"></ul>
+
+    <div class="add-box">
+      <button class="add-toggle" id="addToggle">＋ 新增行程</button>
+      <form class="add-form" id="addForm">
+        <label>行程名稱</label>
+        <input type="text" id="f-title" required placeholder="例如：詢問主任所務會議時間">
+        <div class="row2">
+          <div>
+            <label>日期</label>
+            <input type="date" id="f-date" required>
+          </div>
+          <div>
+            <label>時間（選填）</label>
+            <input type="time" id="f-time">
+          </div>
+        </div>
+        <label>備註（選填）</label>
+        <textarea id="f-notes" placeholder="細節、地點、聯絡人..."></textarea>
+        <button type="submit" class="save-btn">儲存行程</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>提前一個月開始準備 · 資料僅存於此裝置</footer>
+</div>
+
+<script>
+const MONTH_NAMES = ['常設','1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+
+const STANDING = [
+  {title:'課程主帶老師流程', desc:'於教務資訊系統及數位學習平台指定主帶老師。每學期開課前會收到教務處「陳曉玟學姊」來信。若課程無更改但尚未開會決定主帶老師，可先寄舊的名單頂著，等開完會後再將新的主帶老師名單補傳給學姊 —— 務必在學生選課前完成！'},
+  {title:'團體獎金使用', desc:'涉及存摺／帳簿／簽呈，需自行記錄帳冊並保管結報資料。'},
+  {title:'主計每月自我檢查表', desc:'每月固定繳交。路徑：C:\\Users\\ndmc18152\\Desktop\\藥理學科new\\固定繳交資料 聯絡人：主計 張瑞芝'},
+  {title:'學期結束課程檢討會議', desc:'以前教務處會來要資料，後來改為自行留存、供評鑑用。聯絡人：資管 吳正麗'},
+  {title:'名流專家演講簽呈', desc:'每學期開課前申請。路徑：C:\\Users\\ndmc18152\\Desktop\\藥理學科new\\學科\\10名流專家演講\\114學期'},
+  {title:'年底下授獎點', desc:'每位教師至少嘉獎兩次。'},
+  {title:'開車權限', desc:'現已改成掃 QRcode（藥理學科檔案內有）。上簽呈可以全部折抵。聯絡人：總安 王嘉慧（約聘助理）'},
+  {title:'招生海報及學科介紹', desc:'路徑：C:\\Users\\ndmc18152\\Desktop\\藥理學科new\\學科\\招生（網站／海報／ppt等）'},
+  {title:'風險管理四季固定繳交資料', desc:'每季（1/4/7/10月）固定繳交。路徑：C:\\Users\\ndmc18152\\Desktop\\藥理學科new\\學科'},
+];
+
+const CYCLE = [
+  {due:7, title:'科務會議：上學期課程檢討', desc:'研究所直接發紙本填寫；大學部請教務處協助提供資料。'},
+  {due:7, title:'新生座談會', desc:'邀請新生及全體師生參與。簡報路徑：藥理學科new\\學科\\新生介紹PPT_新生座談會。另需製作三角立牌，路徑：藥理學科new\\學科\\封條&三角牌桌'},
+  {due:8, title:'科務會議：新學期課程討論', desc:'確認主帶老師人選；課表資料路徑：C:\\Users\\ndmc18152\\Desktop\\藥理學科new\\學科\\11課表。確認後務必在學生選課前通知教務處陳曉玟學姊（可先寄舊名單頂著）。'},
+  {due:8, title:'名流專家演講申請簽呈', desc:'校外教師支領名流專家專題演講費需準備簽呈。路徑：藥理學科new\\學科\\10名流專家演講；完整簽呈範例參考：藥理學科new\\簽呈 & 結報範例'},
+  {due:8, title:'教師／助教職缺甄選（聘七職缺徵才）', desc:'流程：①科評會議公開徵才 → ②總安核可公文核定 → ③公告 → ④甄選送出簽呈。路徑：藥理學科new\\學科\\教師、助教甄選'},
+  {due:8, title:'擴大行政會議報告', desc:'準備簡報：藥理學科new\\學科\\履新、藥理簡報、擴大行政。另需備妥教師研究經費資料（...\\1學科\\研究經費）與發表文章統計（...\\1學科\\文章 論文 PAPER發表統計）'},
+  {due:9, title:'碩士班甄試入學準備', desc:'教務處來信繳交口試委員名單（各老師輪流擔任）。路徑：藥理學科new\\學科\\36入學考試（甄試和考試）。申購甄試委員出席費及出題費，價錢可參考同路徑下「113年研究所口試命題試務費申領」複本範例。'},
+  {due:9, title:'軍醫大會規劃', desc:'當年度軍醫大會籌備事宜。路徑：藥理學科new\\學科\\軍醫大會'},
+  {due:10, title:'甄試入學作業', desc:'甄試前印新生資料給委員，當天準備評分表給每位委員、訂便當，可事先請學生當日協助。成績計算：書審50%（書審委員通常為主任）＋面試成績50%，資料來源見招生簡章（藥理學科new\\學科\\招生相關）。甄試後至校務資訊系統登陸考生成績，並由主任召開定標會議。'},
+  {due:10, title:'邀請國外講者', desc:'由國際事務處負責邀請，相關資料應會提供。路徑：藥理學科new\\學科\\14國外專家學者短期訪問'},
+  {due:10, title:'考績資料提供', desc:'總安處要求提供教師考績資料。'},
+  {due:10, title:'下授獎點', desc:'總安處要求提供，每位教師至少嘉獎兩次。路徑：藥理學科new\\學科\\獎勵點數'},
+  {due:11, title:'績效會議', desc:'準備當年度 KPI 檔案，路徑：藥理學科new\\113年度 KPI（依當年度更新資料夾）'},
+  {due:11, title:'科務會議：下學期課程／尾牙討論', desc:'討論下學期課程，並擴大辦理「所友回娘家」尾牙活動。'},
+  {due:12, title:'名流專家演講簽呈（下學期）', desc:'上簽呈申請下學期課程名流專家專題演講。路徑：藥理學科new\\學科\\10名流專家演講'},
+  {due:12, title:'四所聯合研討會', desc:'四所聯合主辦：邀請講者、準備紀念品及感謝狀、申請CFD時數（至e-learning系統）、借可勝廳場地、備妥簽到冊與簡報筆、水。電子看板事宜請聯繫黃勇鈞。'},
+  {due:1, title:'專題演講聯繫（王培育教授）', desc:'聯絡講者，準備紀念品及感謝狀。路徑：藥理學科new\\學科\\8列印--感謝狀.公告.門牌.標獎狀標頭'},
+  {due:1, title:'履新', desc:'準備簡報：藥理學科new\\學科\\履新、藥理簡報、擴大行政。製作三角立牌：藥理學科new\\學科\\封條&三角牌桌'},
+  {due:1, title:'年度預算編列', desc:'路徑：藥理學科new\\學科\\年度預算編列'},
+  {due:1, title:'內部控制自行評估表（自評表）', desc:'路徑：藥理學科new\\學科\\內部控制自行評估表'},
+  {due:2, title:'考試入學口試委員名單', desc:'教務處來信繳交口試委員名單（各老師輪流）。路徑：藥理學科new\\學科\\36入學考試（甄試和考試）。另需申購考試委員費用。'},
+  {due:3, title:'考試入學作業', desc:'考試入學前印新生資料給委員，當天準備評分表、錄音筆、訂便當。成績計算：口試成績×50%＋筆試成績×50%（單一項目不得低於60）。至教務處系統（招生系統-口試成績及考試成績登錄）登記成績後，請主任送出；送出後可向教務處承辦人員確認最終成績（須在訂標會議前完成）。'},
+  {due:3, title:'畢業生學位口試（準備階段）', desc:'教務處通知繳交畢業生學位口試資料，路徑：藥理學科new\\學科\\畢業生學位口試。核可後會拿到公文，憑此進行口試委員費用申購（付申購單及教務處核可公文），可將所有碩士班學生的口委費用一起申購。範例參考：藥理學科new\\簽呈 & 結報範例'},
+  {due:4, title:'教師績效評量', desc:'開會討論前先收整：①同儕評量 ②教師教學評量分數（跟教務處要） ③各老師自行填寫的教師績效評量表。科務會議開完後需再進科評（以往科評用書審），因資料上繳總安要付科評紀錄，路徑：藥理學科new\\學科\\1藥理學科\\114年度藥理學科\\會議\\科評'},
+  {due:4, title:'報合聘兼任教師', desc:'開科務會議前先查詢前年度兼任教師及合聘教師資料（合聘教師需查詢該年度是否有掛名NDMU）。科務會議開完後需再進科評（以往用書審），因資料上繳教務處要付科評紀錄，同一路徑：...\\會議\\科評。繳交檔案參考：藥理學科new\\學科\\兼任、合聘及臨床教師附件。合聘教師需另上簽呈（範例：簽呈-114年度合聘教授案，路徑：...\\兼任、合聘及臨床教師附件\\114學年度），簽呈完成後與兼任教師資料一同送教務處。'},
+  {due:5, title:'碩士學位口試作業', desc:'給畢業生一份口試委員請領清冊（2張，路徑：藥理學科new\\學科\\畢業生學位口試\\113-2），請學生口試完自行給口試委員簽名。3月申購後教務處會核發口試委員證明獎狀，同樣請學生轉交委員。教務處提供的成績登錄本，請學生口試完自行繳交教務處。口試完成後結報口試委員費用，路徑：藥理學科new\\學科\\畢業生學位口試\\113-2；完整範例參考：藥理學科new\\簽呈 & 結報範例'},
+  {due:5, title:'畢業生論文加值系統審核', desc:'碩博士論文加值系統：https://cloud.ncl.edu.tw/ndmc0/ 。碩士班畢業生論文審核需登入此系統協助審核（帳密請查閱交接文件原檔）。'},
+  {due:5, title:'畢業花束／紀念品申購', desc:'向 NDMU 申購畢業花束及紀念品。'},
+  {due:6, title:'畢業合影', desc:'於畢業典禮前先行拍照，教師及學生需著畢業袍服。'},
+  {due:7, title:'下年度課表討論／學期課程檢討', desc:'討論下年度課表，並進行本學期課程檢討（碩士班／大學部）。路徑：...\\1藥理學科\\114年度藥理學科\\會議。開會前：碩士班製作表單給學生填寫每堂課意見；大學部跟教務處要，或請各主帶老師詢問學生意見。'},
+];
+
+const RECURRING = [
+  {freq:'每月', title:'主計自我檢查表', desc:'聯絡人：張瑞芝'},
+  {freq:'每季（1/4/7/10月）', title:'風險管理資料繳交', desc:'季度固定資料'},
+];
+
+function prepMonth(due) { return due === 1 ? 12 : due - 1; }
+
+let customEvents = [];
+let currentTab = new Date().getMonth() + 1;
+
+async function loadEvents() {
+  try {
+    const res = await window.storage.get('custom-events', false);
+    customEvents = res ? JSON.parse(res.value) : [];
+  } catch (e) { customEvents = []; }
+}
+
+async function saveEvents() {
+  try { await window.storage.set('custom-events', JSON.stringify(customEvents), false); }
+  catch (e) { console.error('storage save failed', e); }
+}
+
+function todayStamp() {
+  const now = new Date();
+  document.querySelector('#todayStamp .d').textContent = now.getDate();
+  document.querySelector('#todayStamp .m').textContent = MONTH_NAMES[now.getMonth() + 1];
+  document.querySelector('#todayStamp .y').textContent = now.getFullYear();
+}
+
+function monthHasUrgent(m) {
+  if (m === 0) return false;
+  return CYCLE.some(c => prepMonth(c.due) === m) ||
+         customEvents.some(e => prepMonth(new Date(e.date).getMonth() + 1) === m);
+}
+
+function renderTabs() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  const realCurrent = new Date().getMonth() + 1;
+  for (let m = 0; m <= 12; m++) {
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (m === currentTab ? ' active' : '') + (m === realCurrent ? ' current' : '') + (monthHasUrgent(m) ? ' has-urgent' : '');
+    btn.innerHTML = MONTH_NAMES[m] + '<span class="dot"></span>';
+    btn.onclick = () => { currentTab = m; render(); };
+    tabs.appendChild(btn);
+  }
+  const active = tabs.querySelector('.active');
+  if (active) active.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+
+function fmtDate(iso) {
+  const d = new Date(iso + 'T00:00:00');
+  return `${d.getMonth() + 1}/${d.getDate()}`;
+}
+
+function render() {
+  todayStamp();
+  renderTabs();
+  document.getElementById('monthTitle').textContent = MONTH_NAMES[currentTab];
+  const realCurrent = new Date().getMonth() + 1;
+
+  const prepLabel = document.querySelectorAll('.section-label')[0];
+  const dueLabel = document.querySelectorAll('.section-label')[1];
+  const recurLabel = document.querySelectorAll('.section-label')[2];
+  const customLabel = document.querySelectorAll('.section-label')[3];
+
+  if (currentTab === 0) {
+    document.getElementById('monthSub').textContent = '長期／常態事項';
+    prepLabel.style.display = 'none';
+    document.getElementById('prepList').innerHTML = '';
+    dueLabel.textContent = '常設重要事項細節';
+    document.getElementById('dueList').innerHTML = STANDING.map(s => `
+      <li>
+        <div class="t-title">${s.title}</div>
+        <div class="t-desc">${s.desc}</div>
+      </li>`).join('');
+    recurLabel.style.display = 'none';
+    document.getElementById('recurList').innerHTML = '';
+    customLabel.style.display = 'none';
+    document.getElementById('customList').innerHTML = '';
+    return;
+  }
+
+  prepLabel.style.display = '';
+  dueLabel.style.display = '';
+  recurLabel.style.display = '';
+  customLabel.style.display = '';
+  dueLabel.textContent = '本月辦理事項';
+  document.getElementById('monthSub').textContent = currentTab === realCurrent ? '本月' : '';
+
+  const prepItems = CYCLE.filter(c => prepMonth(c.due) === currentTab);
+  const prepList = document.getElementById('prepList');
+  prepList.innerHTML = prepItems.length ? prepItems.map(c => `
+    <li class="urgent">
+      <div class="t-title">${c.title}</div>
+      <div class="t-meta">實際辦理：${MONTH_NAMES[c.due]} · 現在開始準備</div>
+      ${c.desc ? `<div class="t-desc">${c.desc}</div>` : ''}
+    </li>`).join('') : '<p class="empty-note">本月無需開始準備的固定行政事項</p>';
+
+  const dueItems = CYCLE.filter(c => c.due === currentTab);
+  const dueList = document.getElementById('dueList');
+  dueList.innerHTML = dueItems.length ? dueItems.map(c => `
+    <li>
+      <div class="t-title">${c.title}</div>
+      <div class="t-meta">本月辦理／截止</div>
+      ${c.desc ? `<div class="t-desc">${c.desc}</div>` : ''}
+    </li>`).join('') : '<p class="empty-note">本月無固定辦理事項</p>';
+
+  const recurList = document.getElementById('recurList');
+  const activeRecurring = RECURRING.filter(r => {
+    if (r.freq.startsWith('每月')) return true;
+    return [1, 4, 7, 10].includes(currentTab);
+  });
+  recurList.innerHTML = activeRecurring.length ? activeRecurring.map(r => `
+    <li>
+      <div class="t-title">${r.title}</div>
+      <div class="t-meta">${r.freq}</div>
+      ${r.desc ? `<div class="t-desc">${r.desc}</div>` : ''}
+    </li>`).join('') : '<p class="empty-note">本月無固定週期事項</p>';
+
+  const customDue = customEvents.filter(e => new Date(e.date).getMonth() + 1 === currentTab);
+  const customPrep = customEvents.filter(e => prepMonth(new Date(e.date).getMonth() + 1) === currentTab);
+  const customList = document.getElementById('customList');
+  let html = '';
+  customPrep.forEach(e => {
+    html += `<li class="custom urgent">
+      <div class="t-row">
+        <div>
+          <div class="t-title">開始準備：${e.title}</div>
+          <div class="t-meta">實際日期：${fmtDate(e.date)}${e.time ? ' ' + e.time : ''}</div>
+          ${e.notes ? `<div class="t-desc">${e.notes}</div>` : ''}
+        </div>
+        <button class="del-btn" data-id="${e.id}">✕</button>
+      </div>
+    </li>`;
+  });
+  customDue.forEach(e => {
+    html += `<li class="custom">
+      <div class="t-row">
+        <div>
+          <div class="t-title">${e.title}</div>
+          <div class="t-meta">${fmtDate(e.date)}${e.time ? ' ' + e.time : ''}</div>
+          ${e.notes ? `<div class="t-desc">${e.notes}</div>` : ''}
+        </div>
+        <button class="del-btn" data-id="${e.id}">✕</button>
+      </div>
+    </li>`;
+  });
+  customList.innerHTML = html || '<p class="empty-note">本月尚未新增行程</p>';
+
+  customList.querySelectorAll('.del-btn').forEach(btn => {
+    btn.onclick = async () => {
+      customEvents = customEvents.filter(e => e.id !== btn.dataset.id);
+      await saveEvents();
+      render();
+    };
+  });
+}
+
+document.getElementById('addToggle').onclick = () => {
+  document.getElementById('addForm').classList.toggle('open');
+};
+
+document.getElementById('addForm').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const title = document.getElementById('f-title').value.trim();
+  const date = document.getElementById('f-date').value;
+  const time = document.getElementById('f-time').value;
+  const notes = document.getElementById('f-notes').value.trim();
+  if (!title || !date) return;
+  customEvents.push({ id: Date.now().toString(36), title, date, time, notes });
+  await saveEvents();
+  document.getElementById('addForm').reset();
+  document.getElementById('addForm').classList.remove('open');
+  currentTab = new Date(date).getMonth() + 1;
+  render();
+};
+
+(async function init() {
+  await loadEvents();
+  render();
+})();
+</script>
+</body>
+</html>
